@@ -12,12 +12,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * [BUGFIX: ---------------](https://github.com/fastruby/ombu_labs-auth/-----)
 ```
 
-## main [(unreleased)](https://github.com/fastruby/ombu_labs-auth/compare/v1.2.0...main)
+## main [(unreleased)](https://github.com/fastruby/ombu_labs-auth/compare/v1.3.0...main)
 
-* [CHORE: Test against Rails 7.2, 8.0 and 8.1 in CI](https://github.com/fastruby/ombu_labs-auth/pulls)
-* [CHORE: Add bundle-audit job to CI](https://github.com/fastruby/ombu_labs-auth/pulls)
-* [CHORE: Loosen dependency on omniauth to `~> 2.1`](https://github.com/fastruby/ombu_labs-auth/pulls)
+*
 
+## 1.3.0 (2026-11-29) [(commits)](https://github.com/fastruby/ombu_labs-auth/compare/v1.2.0...v1.3.0)
+
+* [CHORE: Test against Rails 7.2, 8.0 and 8.1 in CI](https://github.com/fastruby/ombu_labs-auth/pull/29)
+* [CHORE: Add bundle-audit job to CI](https://github.com/fastruby/ombu_labs-auth/pull/29)
+* [CHORE: Loosen dependency on omniauth to `~> 2.1`](https://github.com/fastruby/ombu_labs-auth/pull/29)
 
 ## 1.2.0 (2026-07-16) [(commits)](https://github.com/fastruby/ombu_labs-auth/compare/v1.1.1...v1.2.0)
 
