@@ -10,6 +10,15 @@ jobs:
     strategy:
       matrix:
         ruby-version: ['4.0', '3.4', '3.3', '3.2', '3.1']
+        gemfile: ['rails_7_2', 'rails_8_0', 'rails_8_1']
+        exclude:
+          # Rails 8.0+ requires Ruby 3.2+
+          - ruby-version: '3.1'
+            gemfile: 'rails_8_0'
+          - ruby-version: '3.1'
+            gemfile: 'rails_8_1'
+    env:
+      BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
 
     steps:
     - uses: actions/checkout@v3
@@ -25,3 +34,28 @@ jobs:
 
     - name: Run tests
       run: bundle exec rake
+
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Only audit Rails 8.1: 7.2 and 8.0 are end-of-life and may have
+        # unpatched advisories
+        gemfile: ['rails_8_1']
+    env:
+      BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '4.0'
+        bundler-cache: true
+
+    - name: Install bundler-audit
+      run: gem install bundler-audit
+
+    - name: Check for known vulnerabilities
+      run: bundle-audit check --update --gemfile-lock gemfiles/${{ matrix.gemfile }}.gemfile.lock

@@ -8,3 +8,4 @@
 /test/dummy/tmp/
 /test/dummy/dummy_test*
 Gemfile.lock
+/gemfiles/*.gemfile.lock
