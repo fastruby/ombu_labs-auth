@@ -39,8 +39,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # Rails 7.2 is excluded: it is end-of-life and has unpatched advisories
-        gemfile: ['rails_8_0', 'rails_8_1']
+        # Only audit Rails 8.1: 7.2 and 8.0 are end-of-life and may have
+        # unpatched advisories
+        gemfile: ['rails_8_1']
     env:
       BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
 
