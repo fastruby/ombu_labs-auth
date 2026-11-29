@@ -34,3 +34,27 @@ jobs:
 
     - name: Run tests
       run: bundle exec rake
+
+  audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Rails 7.2 is excluded: it is end-of-life and has unpatched advisories
+        gemfile: ['rails_8_0', 'rails_8_1']
+    env:
+      BUNDLE_GEMFILE: gemfiles/${{ matrix.gemfile }}.gemfile
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Ruby
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '4.0'
+        bundler-cache: true
+
+    - name: Install bundler-audit
+      run: gem install bundler-audit
+
+    - name: Check for known vulnerabilities
+      run: bundle-audit check --update --gemfile-lock gemfiles/${{ matrix.gemfile }}.gemfile.lock

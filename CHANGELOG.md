@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## main [(unreleased)](https://github.com/fastruby/ombu_labs-auth/compare/v1.2.0...main)
 
 * [CHORE: Test against Rails 7.2, 8.0 and 8.1 in CI](https://github.com/fastruby/ombu_labs-auth/pulls)
+* [CHORE: Add bundle-audit job to CI](https://github.com/fastruby/ombu_labs-auth/pulls)
 * [CHORE: Loosen dependency on omniauth to `~> 2.1`](https://github.com/fastruby/ombu_labs-auth/pulls)
 
 
